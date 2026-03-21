@@ -24,7 +24,9 @@ export const AppContextProvider = ({ children }) => {
   // fetch seller status
   const fetchSeller = async () => {
     try {
-      const { data } = await axios.get("/api/v1/seller/is-auth");
+      const { data } = await axios.get("/api/v1/seller/is-auth", {
+        withCredentials: true,
+      });
 
       if (data.success) {
         setIsSeller(true);
@@ -40,7 +42,9 @@ export const AppContextProvider = ({ children }) => {
   // fetch user status
   const fetchUser = async () => {
     try {
-      const { data } = await axios.get("/api/v1/user/is-auth");
+      const { data } = await axios.get("/api/v1/user/is-auth", {
+        withCredentials: true,
+      });
 
       if (data.success) {
         setUser(data.user);
@@ -225,7 +229,7 @@ export const AppContextProvider = ({ children }) => {
     getCartAmount,
     searchQuery,
     setSearchQuery,
-     setCartItems, 
+    setCartItems,
     axios,
   };
 
