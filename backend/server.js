@@ -26,7 +26,7 @@ await connectCloudinary()
 // 1. CORS first
 app.use(cors({
   origin: allowedOrigins, 
-  credentials: true,  // Important for cookies
+  credentials: true,  
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'Cookie']
 }));
