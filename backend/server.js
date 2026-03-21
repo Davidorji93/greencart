@@ -16,7 +16,7 @@ dotenv.config();
 const app = express(); 
 const PORT = process.env.PORT || 3000;
 
-const allowedOrigins = ["http://localhost:5173", "https://greencart-vtcs.onrender.com"]
+const allowedOrigins = ["http://localhost:5173", "https://greencart-icrd.vercel.app"]
 
 // Connect to DB
 await connectDB();
