@@ -5,8 +5,27 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import axios from "axios";
 
+// Configure axios defaults
 axios.defaults.withCredentials = true;
 axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL;
+
+// You can also add an interceptor for debugging
+axios.interceptors.request.use(request => {
+  console.log('Starting Request:', request.method, request.url);
+  console.log('With Credentials:', request.withCredentials);
+  return request;
+});
+
+axios.interceptors.response.use(
+  response => {
+    console.log('Response:', response.status, response.config.url);
+    return response;
+  },
+  error => {
+    console.error('Response Error:', error.response?.status, error.response?.data);
+    return Promise.reject(error);
+  }
+);
 
 const AppContext = createContext();
 

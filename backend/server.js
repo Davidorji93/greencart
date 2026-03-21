@@ -16,29 +16,33 @@ dotenv.config();
 const app = express(); 
 const PORT = process.env.PORT || 3000;
 
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://greencart-vtcs.onrender.com"
-];
+const allowedOrigins = ["http://localhost:5173", "https://greencart-vtcs.onrender.com"]
 
 // Connect to DB
 await connectDB();
 await connectCloudinary()
 
-// Middleware
+// Middleware - ORDER MATTERS!
+// 1. CORS first
 app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  },
-  credentials: true,
+  origin: allowedOrigins, 
+  credentials: true,  // Important for cookies
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Cookie']
 }));
+
+// 2. Then cookie parser
+app.use(cookieParser());
+
+// 3. Then JSON and URL encoded
 app.use(express.json());
-app.use(cookieParser( ))
 app.use(express.urlencoded({ extended: true }));
+
+// Add a test endpoint to check if cookies are being received
+app.get("/api/v1/test-cookie", (req, res) => {
+  console.log("Cookies received:", req.cookies);
+  res.json({ cookies: req.cookies });
+});
 
 // Test route
 app.get("/", (req, res) => {
@@ -52,8 +56,6 @@ app.use("/api/v1/product", productRouter);
 app.use("/api/v1/cart", cartRouter); 
 app.use("/api/v1/address", addressRouter); 
 app.use("/api/v1/order", orderRouter); 
-
-
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
