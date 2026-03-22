@@ -3,7 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import connectDB from "./config/db.js";
-import userRouter from "./routes/userRouter.js"
+import userRouter from "./routes/userRouter.js";
 import sellerRouter from "./routes/sellerRouter.js";
 import connectCloudinary from "./config/cloudinary.js";
 import productRouter from "./routes/productRouter.js";
@@ -13,23 +13,29 @@ import orderRouter from "./routes/orderRoutes.js";
 
 dotenv.config();
 
-const app = express(); 
+const app = express();
 const PORT = process.env.PORT || 3000;
 
-const allowedOrigins = ["http://localhost:5173", "https://greencart-icrd.vercel.app"]
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://greencart-icrd.vercel.app",
+  "https://greencart-eight-mu.vercel.app",
+];
 
 // Connect to DB
 await connectDB();
-await connectCloudinary()
+await connectCloudinary();
 
 // Middleware - ORDER MATTERS!
 // 1. CORS first
-app.use(cors({
-  origin: allowedOrigins, 
-  credentials: true,  
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'Cookie']
-}));
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "Cookie"],
+  })
+);
 
 // 2. Then cookie parser
 app.use(cookieParser());
@@ -50,12 +56,12 @@ app.get("/", (req, res) => {
 });
 
 // Routes
-app.use("/api/v1/user", userRouter); 
-app.use("/api/v1/seller", sellerRouter); 
-app.use("/api/v1/product", productRouter); 
-app.use("/api/v1/cart", cartRouter); 
-app.use("/api/v1/address", addressRouter); 
-app.use("/api/v1/order", orderRouter); 
+app.use("/api/v1/user", userRouter);
+app.use("/api/v1/seller", sellerRouter);
+app.use("/api/v1/product", productRouter);
+app.use("/api/v1/cart", cartRouter);
+app.use("/api/v1/address", addressRouter);
+app.use("/api/v1/order", orderRouter);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

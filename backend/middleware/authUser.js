@@ -1,35 +1,52 @@
 import jwt from "jsonwebtoken";
 
- const authUser = async (req, res, next) => {
+const authUser = async (req, res, next) => {
   try {
     let token;
 
-    // Check for token in cookies first
+    // 1. Check cookies
     if (req.cookies && req.cookies.token) {
       token = req.cookies.token;
     }
-    
-    // If not in cookies, check Authorization header
-    if (!token && req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
-      token = req.headers.authorization.split(' ')[1];
+
+    // 2. Check Authorization header (fallback)
+    if (
+      !token &&
+      req.headers.authorization &&
+      req.headers.authorization.startsWith("Bearer")
+    ) {
+      token = req.headers.authorization.split(" ")[1];
     }
 
     if (!token) {
-      return res.status(401).json({ 
-        success: false, 
-        message: "Not authorized, no token" 
+      return res.status(401).json({
+        success: false,
+        message: "Not authorized, no token",
       });
     }
 
-    // Verify token
+    // 3. Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded;
+
+    // ✅ FIX: normalize user object
+    req.user = {
+      _id: decoded._id || decoded.userId,
+      email: decoded.email,
+    };
+
+    if (!req.user._id) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid token payload",
+      });
+    }
+
     next();
   } catch (error) {
     console.error("Auth middleware error:", error.message);
-    return res.status(401).json({ 
-      success: false, 
-      message: "Not authorized, token failed" 
+    return res.status(401).json({
+      success: false,
+      message: "Not authorized, token failed",
     });
   }
 };

@@ -34,11 +34,11 @@ export const registerUser = async (req, res) => {
     const savedUser = await newUser.save();
 
     //  Generate JWT token
-    const token = jwt.sign(
-      { userId: savedUser._id, email: savedUser.email },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    );
+const token = jwt.sign(
+  { _id: savedUser._id, email: savedUser.email },
+  process.env.JWT_SECRET,
+  { expiresIn: "7d" }
+);
 
     //  Set cookie
     res.cookie("token", token, {
@@ -90,11 +90,11 @@ export const loginUser = async (req, res) => {
     }
 
     //  Generate JWT token
-    const token = jwt.sign(
-      { userId: user._id, email: user.email },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    );
+ const token = jwt.sign(
+  { _id: user._id, email: user.email },
+  process.env.JWT_SECRET,
+  { expiresIn: "7d" }
+);
 
     //  Set token in HTTP-only cookie
     res.cookie("token", token, {
