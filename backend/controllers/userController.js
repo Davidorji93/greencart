@@ -118,14 +118,22 @@ export const loginUser = async (req, res) => {
 
 export const isAuth = async (req, res) => {
   try {
-    const user = await User.findById(req.user.userId).select("-password");
+    //  use _id instead of userId
+    const user = await User.findById(req.user._id).select("-password");
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "User not found",
+      });
+    }
 
     return res.status(200).json({
       success: true,
       user,
     });
   } catch (error) {
-    console.error(error.message);
+    console.error("isAuth error:", error.message);
     return res.status(500).json({
       success: false,
       message: "Server error",

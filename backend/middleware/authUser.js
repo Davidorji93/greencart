@@ -18,6 +18,7 @@ const authUser = async (req, res, next) => {
       token = req.headers.authorization.split(" ")[1];
     }
 
+    // 3. No token
     if (!token) {
       return res.status(401).json({
         success: false,
@@ -25,21 +26,14 @@ const authUser = async (req, res, next) => {
       });
     }
 
-    // 3. Verify token
+    // 4. Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // ✅ FIX: normalize user object
+    // 5. Attach normalized user
     req.user = {
-      _id: decoded._id || decoded.userId,
+      _id: decoded._id,
       email: decoded.email,
     };
-
-    if (!req.user._id) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid token payload",
-      });
-    }
 
     next();
   } catch (error) {
