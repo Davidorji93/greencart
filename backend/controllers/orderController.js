@@ -14,7 +14,7 @@ export const placeOrderCOD = async (req, res) => {
     if (!req.user || !req.user._id) {
       return res.status(401).json({
         success: false,
-        message: "User not authenticated properly",
+        message: "User not authenticated",
       });
     }
 
@@ -54,7 +54,7 @@ export const placeOrderCOD = async (req, res) => {
       isPaid: false,
     });
 
-    return res.status(201).json({
+    return res.status(200).json({
       success: true,
       message: "Order placed successfully",
       order,
