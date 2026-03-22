@@ -2,7 +2,9 @@ import Address from "../models/Address.js";
 
 export const addAddress = async (req, res) => {
   try {
-    const { address, userId } = req.body;
+    const { address } = req.body;
+
+    const userId = req.user._id; 
 
     await Address.create({ ...address, userId });
 
@@ -18,11 +20,9 @@ export const addAddress = async (req, res) => {
     });
   }
 };
-
 export const getAddresses = async (req, res) => {
   try {
-   
-    const userId = req.user.userId;
+    const userId = req.user._id; 
 
     const addresses = await Address.find({ userId });
 
@@ -30,7 +30,6 @@ export const getAddresses = async (req, res) => {
       success: true,
       addresses,
     });
-
   } catch (error) {
     console.error("getAddresses error:", error.message);
     res.status(500).json({
